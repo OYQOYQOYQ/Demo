@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cvxl5px3s68rl"]
+
+[ext_resource type="Script" uid="uid://d0wox25ihocoo" path="res://Player.cs" id="1_xhfnw"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_rxg2q"]
+radius = 0.3
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_glv2v"]
+radius = 0.3
+height = 1.8
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=760634340]
+script = ExtResource("1_xhfnw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1069908853]
+mesh = SubResource("CapsuleMesh_rxg2q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=112255858]
+shape = SubResource("CapsuleShape3D_glv2v")
