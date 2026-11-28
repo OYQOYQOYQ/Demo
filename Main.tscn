@@ -36,8 +36,5 @@ mesh = SubResource("PlaneMesh_q3pew")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=135264563]
 shape = SubResource("ConcavePolygonShape3D_rxg2q")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=314845849]
-transform = Transform3D(0.998407, -0.04183534, 0.03785792, 0, 0.67098045, 0.74147505, -0.056421783, -0.74029386, 0.6699117, -0.47822, 7.557232, 8.24865)
-
 [node name="CharacterBody3D" parent="." unique_id=760634340 instance=ExtResource("1_glv2v")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.58327, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.161706, 0)
