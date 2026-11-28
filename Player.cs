@@ -4,8 +4,9 @@ namespace Demo;
 
 public partial class Player : CharacterBody3D
 {
-	[Export] public float CapsuleHalfHeight = 0.9f;
-	[Export] public float GroundSnapMargin = 0.02f;
+	[Export] public float CapsuleHalfHeight { get; set; } = 0.9f;
+	[Export] public float GroundSnapMargin { get; set; } = 0.02f;
+	[Export] public float MoveSpeed { get; set; } = 5.0f;
 
 	private bool _groundSnapped;
 
@@ -17,8 +18,14 @@ public partial class Player : CharacterBody3D
 			_groundSnapped = true;
 		}
 
+		Vector2 input = Input.GetVector("move_left", "move_right", "move_forward", "move_back");
+		Vector3 direction = new Vector3(input.X, 0, input.Y);
+		if (direction.Length() > 0f)
+		{
+			direction = direction.Normalized();
+		}
+		Velocity = new Vector3(direction.X * MoveSpeed, Velocity.Y, direction.Z * MoveSpeed);
 		MoveAndSlide();
-		GD.Print($"OnFloor = {IsOnFloor()}");
 	}
 
 	private void SnapToGround()
