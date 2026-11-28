@@ -18,3 +18,6 @@ mesh = SubResource("CapsuleMesh_rxg2q")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=112255858]
 shape = SubResource("CapsuleShape3D_glv2v")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1564905897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45483327, 0)
