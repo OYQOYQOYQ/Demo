@@ -10,8 +10,9 @@ height = 1.8
 radius = 0.3
 height = 1.8
 
-[node name="CharacterBody3D" type="CharacterBody3D" unique_id=760634340]
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=760634340 node_paths=PackedStringArray("camera3D")]
 script = ExtResource("1_xhfnw")
+camera3D = NodePath("Camera3D")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1069908853]
 mesh = SubResource("CapsuleMesh_rxg2q")
