@@ -1,6 +1,6 @@
 using Godot;
 
-namespace Demo;
+namespace Demo.Core;
 
 public partial class Player : CharacterBody3D
 {
@@ -13,6 +13,10 @@ public partial class Player : CharacterBody3D
 	[Export] public float MouseSensitivity = 0.003f;
 	[Export] public float MinPitchDeg = -80f;
 	[Export] public float MaxPitchDeg = 80f;
+	// 手柄灵敏度参数
+	[Export] public float JoypadSensitivity = 8.0f;
+	[Export] public float Deadzone = 0.12f;
+
 
 	private bool _groundSnapped;
 	private float _pitch = 0f;
@@ -26,11 +30,7 @@ public partial class Player : CharacterBody3D
 	{
 		if (@event is InputEventMouseMotion motion)
 		{
-			RotateY(-motion.Relative.X * MouseSensitivity);
-
-			_pitch -= motion.Relative.Y * MouseSensitivity;
-			_pitch = Mathf.Clamp(_pitch, Mathf.DegToRad(MinPitchDeg), Mathf.DegToRad(MaxPitchDeg));
-			camera3D.Rotation = new Vector3(_pitch, 0, 0);
+			ApplyLook(motion.Relative.X * MouseSensitivity, motion.Relative.Y * MouseSensitivity);
 		}
 
 		if (@event is InputEventKey key && key.Pressed && key.Keycode == Key.Escape)
@@ -41,12 +41,23 @@ public partial class Player : CharacterBody3D
 
     public override void _PhysicsProcess(double delta)
 	{
+		float dt = (float)delta;
+
+		Vector2 look = Input.GetVector("look_left", "look_right", "look_up", "look_down");
+		// look = new Vector2(ApplyCurve(look.X, 2.2f), ApplyCurve(look.Y, 2.2f));
+		if (look.Length() > Deadzone)
+		{
+			look = (look.Length() -Deadzone) / (1f - Deadzone) * look.Normalized();
+			ApplyLook(look.X * JoypadSensitivity * dt, look.Y * JoypadSensitivity * dt);
+		}
+
+		// 出生贴地
 		if (!_groundSnapped)
 		{
 			SnapToGround();
 			_groundSnapped = true;
 		}
-
+		// 移动
 		Vector2 input = Input.GetVector("move_left", "move_right", "move_forward", "move_back");
 		Vector3 direction = Transform.Basis * new Vector3(input.X, 0, input.Y);
 		direction.Y = 0;
@@ -56,6 +67,19 @@ public partial class Player : CharacterBody3D
 		}
 		Velocity = new Vector3(direction.X * MoveSpeed, Velocity.Y, direction.Z * MoveSpeed);
 		MoveAndSlide();
+	}
+
+	private float ApplyCurve(float value, float exponent)
+	{
+		return Mathf.Sign(value) * Mathf.Pow(Mathf.Abs(value), exponent);
+	}
+
+	private void ApplyLook(float yawDalta, float pitchDelta)
+	{
+		RotateY(-yawDalta);
+		_pitch -= pitchDelta;
+		_pitch = Mathf.Clamp(_pitch, Mathf.DegToRad(MinPitchDeg), Mathf.DegToRad(MaxPitchDeg));
+		camera3D.Rotation = new Vector3(_pitch, 0, 0);
 	}
 
 	private void SnapToGround()
