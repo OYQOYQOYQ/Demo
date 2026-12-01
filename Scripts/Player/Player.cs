@@ -1,13 +1,19 @@
 using Godot;
 
-namespace Demo.Core;
+namespace Demo.Scripts.Player;
 
 public partial class Player : CharacterBody3D
 {
+	// 玩家基础参数
+	[Export] public float MoveSpeed { get; set; } = 5.0f;
+	[Export] public float RunSpeed { get; set; } = 10.0f;
+	[Export] public float JumpHeight { get; set; } = 4.0f;
+
+	[Export] public Camera3D camera3D { get; set; }
+
 	[Export] public float CapsuleHalfHeight { get; set; } = 0.9f;
 	[Export] public float GroundSnapMargin { get; set; } = 0.02f;
-	[Export] public float MoveSpeed { get; set; } = 5.0f;
-	[Export] public Camera3D camera3D { get; set; }
+
 
 	// 鼠标灵敏度参数
 	[Export] public float MouseSensitivity = 0.003f;
@@ -44,7 +50,6 @@ public partial class Player : CharacterBody3D
 		float dt = (float)delta;
 
 		Vector2 look = Input.GetVector("look_left", "look_right", "look_up", "look_down");
-		// look = new Vector2(ApplyCurve(look.X, 2.2f), ApplyCurve(look.Y, 2.2f));
 		if (look.Length() > Deadzone)
 		{
 			look = (look.Length() -Deadzone) / (1f - Deadzone) * look.Normalized();
@@ -57,6 +62,23 @@ public partial class Player : CharacterBody3D
 			SnapToGround();
 			_groundSnapped = true;
 		}
+
+		if (!IsOnFloor())
+		{
+			Velocity += GetGravity() * dt;
+		}
+		else if (Velocity.Y < 0f)
+		{
+			Velocity = new Vector3(Velocity.X, 0f, Velocity.Z);
+		}
+		else
+		{
+			if (Input.IsActionJustPressed("jump"))
+			{
+				Velocity = new Vector3(Velocity.X, JumpHeight, Velocity.Z);
+			}
+		}
+
 		// 移动
 		Vector2 input = Input.GetVector("move_left", "move_right", "move_forward", "move_back");
 		Vector3 direction = Transform.Basis * new Vector3(input.X, 0, input.Y);
@@ -65,13 +87,10 @@ public partial class Player : CharacterBody3D
 		{
 			direction = direction.Normalized();
 		}
-		Velocity = new Vector3(direction.X * MoveSpeed, Velocity.Y, direction.Z * MoveSpeed);
+		float speed = IsOnFloor() && Input.IsActionPressed("running") ? RunSpeed : MoveSpeed;
+		GD.Print(speed);
+		Velocity = new Vector3(direction.X * speed, Velocity.Y, direction.Z * speed);
 		MoveAndSlide();
-	}
-
-	private float ApplyCurve(float value, float exponent)
-	{
-		return Mathf.Sign(value) * Mathf.Pow(Mathf.Abs(value), exponent);
 	}
 
 	private void ApplyLook(float yawDalta, float pitchDelta)
