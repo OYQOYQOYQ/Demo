@@ -20,22 +20,20 @@ script = ExtResource("1_rpqav")
 [node name="FirstPersonCamera" type="Camera3D" parent="." unique_id=1564905897]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57529837, 0)
 
-[node name="Controller" type="Node" parent="." unique_id=295455468 node_paths=PackedStringArray("Player")]
+[node name="Controller" type="Node" parent="." unique_id=295455468]
 script = ExtResource("2_5ixxa")
-Player = NodePath("..")
 
-[node name="InputController" type="Node" parent="Controller" unique_id=1176561827 node_paths=PackedStringArray("Player")]
+[node name="InputController" type="Node" parent="Controller" unique_id=1176561827]
 script = ExtResource("2_input")
-Player = NodePath("../..")
 
-[node name="MoveController" type="Node" parent="Controller" unique_id=536356867 node_paths=PackedStringArray("Player")]
+[node name="MoveController" type="Node" parent="Controller" unique_id=536356867]
 script = ExtResource("3_move")
-Player = NodePath("../..")
+MoveSpeed = 3.0
+RunSpeed = 5.0
 
-[node name="CameraController" type="Node" parent="Controller" unique_id=987654321 node_paths=PackedStringArray("_camera", "Player")]
+[node name="CameraController" type="Node" parent="Controller" unique_id=987654321 node_paths=PackedStringArray("_camera")]
 script = ExtResource("4_camera")
 _camera = NodePath("../../FirstPersonCamera")
-Player = NodePath("../..")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1069908853]
 mesh = SubResource("CapsuleMesh_rxg2q")

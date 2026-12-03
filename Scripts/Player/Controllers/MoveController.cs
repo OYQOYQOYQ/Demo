@@ -4,19 +4,17 @@ namespace Demo.Scripts.Player.Controllers;
 
 public partial class MoveController : Controller
 {
-    private InputController _input;
-
-    [Export] public float MoveSpeed { get; set; } = 5.0f;
-    [Export] public float RunSpeed { get; set; } = 10.0f;
-    [Export] public float JumpHeight { get; set; } = 4.0f;
-    [Export] public float CapsuleHalfHeight { get; set; } = 0.9f;
-    [Export] public float GroundSnapMargin { get; set; } = 0.02f;
+    [Export] public float MoveSpeed { get; set; } = 5.0f;  // 移动速度
+    [Export] public float RunSpeed { get; set; } = 10.0f;  // 奔跑速度
+    [Export] public float JumpHeight { get; set; } = 4.0f;  // 
+    [Export] public float CapsuleHalfHeight { get; set; } = 0.9f;  // 
+    [Export] public float GroundSnapMargin { get; set; } = 0.02f;   // 
 
     private bool _groundSnapped;
 
     public override void _Ready()
     {
-        _input = GetNodeOrNull<InputController>("../InputController");
+        base._Ready();
     }
 
     public override void _PhysicsProcess(double delta)
@@ -34,13 +32,12 @@ public partial class MoveController : Controller
         else if (Player.Velocity.Y < 0f)
             Player.Velocity = new Vector3(Player.Velocity.X, 0f, Player.Velocity.Z);
 
-        if (_input.IsJumpJustPressed() && Player.IsOnFloor())
+        if (InputController.IsJumpJustPressed() && Player.IsOnFloor())
             Player.Velocity = new Vector3(Player.Velocity.X, JumpHeight, Player.Velocity.Z);
 
-        float speed = _input.SprintHeld ? RunSpeed : MoveSpeed;
+        float speed = InputController.SprintHeld ? RunSpeed : MoveSpeed;
 
-        Vector3 direction = Player.Transform.Basis * new Vector3(_input.MoveInput.X, 0, _input.MoveInput.Y);
-        direction.Y = 0;
+        Vector3 direction = Player.Transform.Basis * new Vector3(InputController.MoveInput.X, 0, InputController.MoveInput.Y);
         if (direction.Length() > 0f)
             direction = direction.Normalized();
 
