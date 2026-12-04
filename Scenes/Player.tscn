@@ -26,10 +26,18 @@ script = ExtResource("2_5ixxa")
 [node name="InputController" type="Node" parent="Controller" unique_id=1176561827]
 script = ExtResource("2_input")
 
-[node name="MoveController" type="Node" parent="Controller" unique_id=536356867]
+[node name="MovementStateMachine" type="Node" parent="Controller" unique_id=536356867]
 script = ExtResource("3_move")
 MoveSpeed = 3.0
 RunSpeed = 5.0
+
+[node name="IdleState" type="Node" parent="Controller/MovementStateMachine" unique_id=897142177]
+
+[node name="WalkState" type="Node" parent="Controller/MovementStateMachine" unique_id=119206486]
+
+[node name="RunState" type="Node" parent="Controller/MovementStateMachine" unique_id=1610913031]
+
+[node name="JumpState" type="Node" parent="Controller/MovementStateMachine" unique_id=1872720278]
 
 [node name="CameraController" type="Node" parent="Controller" unique_id=987654321 node_paths=PackedStringArray("_camera")]
 script = ExtResource("4_camera")
